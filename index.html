@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>火团家庭生活知识库</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            /* 温馨虚化家庭柔粉背景 */
+            background: #fff8f9 url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 50 Q 60 40 70 50 T 90 50' stroke='%23fce4ec' stroke-width='0.5' fill='none'/%3E%3C/svg%3E");
+            background-color: #fff8f9;
+            color: #222222;
+            font-family: "宋体", SimSun, serif;
+            line-height: 1.6;
+            padding-bottom: 30px;
+        }
+        /* 头部导航 */
+        .header {
+            background-color: #fce4ec;
+            padding: 18px 20px;
+            text-align: center;
+            border-bottom: 1px solid #f8c4d8;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 2px 8px rgba(255, 179, 186, 0.15);
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            font-size: 26px;
+            margin-bottom: 12px;
+            color: #222222;
+            letter-spacing: 2px;
+        }
+        .header h1::before {
+            content: "📖 ";
+        }
+        .nav a {
+            color: #222222;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 16px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+        .nav a:hover {
+            color: #e53e3e;
+            text-decoration: underline;
+            background-color: #fef7fb;
+        }
+        /* 主容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .intro {
+            background-color: rgba(255,255,255,0.85);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 35px;
+            box-shadow: 0 3px 10px rgba(255, 179, 186, 0.2);
+            text-align: center;
+        }
+        .intro p {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: #222222;
+        }
+        /* 分类整体板块：虚化朦胧背景 */
+        #category {
+            background: rgba(255,248,249,0.65);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 30px 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(255,180,190,0.2);
+        }
+        .category-title {
+            font-size: 22px;
+            margin-bottom: 25px;
+            color: #d63384;
+            text-align: center;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #fce4ec;
+            width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .category-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+        .category-item {
+            background-color: #ffffff;
+            padding: 28px 15px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #fce4ec;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(255, 179, 186, 0.1);
+        }
+        .category-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 18px rgba(255, 179, 186, 0.3);
+            background-color: #fef7fb;
+            border-color: #f8c4d8;
+        }
+        .category-item a {
+            color: #222222;
+            text-decoration: none;
+            font-size: 17px;
+            display: block;
+            letter-spacing: 1px;
+        }
+        /* 图标：圆形柔白背景 */
+        .icon {
+            display: inline-block;
+            width: 44px;
+            height: 44px;
+            line-height: 44px;
+            border-radius: 50%;
+            background-color: #fef7fb;
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+        /* 底部 */
+        .footer {
+            background-color: #fce4ec;
+            padding: 18px;
+            text-align: center;
+            margin-top: 60px;
+            font-size: 14px;
+            color: #222222;
+            border-radius: 12px 12px 0 0;
+            box-shadow: 0 -2px 8px rgba(255, 179, 186, 0.15);
+        }
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 22px;
+                letter-spacing: 1px;
+            }
+            .nav a {
+                margin: 0 8px;
+                font-size: 14px;
+            }
+            .category-list {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            .category-item a {
+                font-size: 15px;
+            }
+            .category-title {
+                width: 200px;
+                font-size: 20px;
+            }
+            .intro {
+                padding: 20px;
+            }
+        }
+        @media (min-width: 769px) and (max-width: 992px) {
+            .category-list {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>火团家庭生活知识库</h1>
+        <div class="nav">
+            <a href="#">首页</a>
+            <a href="#category">知识分类</a>
+            <a href="#">分享入口</a>
+            <a href="#">关于我们</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="intro">
+            <p>专注普通人家庭生活，涵盖吃穿住行、娱乐、保健等全类目知识</p>
+            <p>欢迎朋友、网友免费分享，共建实用生活知识库</p>
+        </div>
+
+        <div id="category">
+            <h2 class="category-title">生活知识全分类</h2>
+            <div class="category-list">
+                <div class="category-item">
+                    <span class="icon">🥣</span>
+                    <a href="#">吃（美食、食材、烹饪）</a>
+                </div>
+                <div class="category-item">
+                    <span class="icon">🥋</span>
+                    <a href="#">穿（穿搭、衣物护理、选购）</a>
+                </div>
+                <div class="category-item">
+                    <span class="icon">🏠</span>
+                    <a href="#">住（家居布置、清洁、收纳）</a>
+                </div>
+                <div class="category-item">
+                    <span class="icon">🛵</span>
+                    <a href="#">行（出行攻略、交通技巧、安全）</a>
+                </div>
+                <div class="category-item">
+                    <span class="icon">🎵</span>
+                    <a href="#">娱乐（影视、游戏、休闲方式）</a>
+                </div>
+                <div class="category-item">
+                    <span class="icon">➕</span>
+                    <a href="#">保健（日常养生、疾病预防、体检）</a>
+                </div>
+                <div class="category-item">
+                    <span class="icon">🧹</span>
+                    <a href="#">家务（清洁技巧、家务分工、工具）</a>
+                </div>
+                <div class="category-item">
+                    <span class="icon">💴</span>
+                    <a href="#">稳健理财（储蓄、理财入门、避坑）</a>
+                </div>
+                <div class="category-item">
+                    <span class="icon">🤝</span>
+                    <a href="#">礼仪（日常礼仪、职场礼仪、社交礼仪）</a>
+                </div>
+                <div class="category-item">
+                    <span class="icon">☁️</span>
+                    <a href="#">AI技术（AI工具使用、入门技巧）</a>
+                </div>
+                <div class="category-item">
+                    <span class="icon">📱</span>
+                    <a href="#">手机电脑技术（故障排查、使用技巧）</a>
+                </div>
+                <div class="category-item">
+                    <span class="icon">✈️</span>
+                    <a href="#">旅游拍照（景点推荐、拍照技巧）</a>
+                </div>
+                <div class="category-item">
+                    <span class="icon">💼</span>
+                    <a href="#">办事（政务办理、证件办理、流程）</a>
+                </div>
+                <div class="category-item">
+                    <span class="icon">🛒</span>
+                    <a href="#">购物技巧（避坑省钱、选购攻略）</a>
+                </div>
+                <div class="category-item">
+                    <span class="icon">🛡️</span>
+                    <a href="#">安全应急（居家安全、应急处置）</a>
+                </div>
+                <div class="category-item">
+                    <span class="icon">❤️</span>
+                    <a href="#">情感社交（人际沟通、情感经营）</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>火团家庭生活知识库 | 免费分享 · 共同成长</p>
+    </div>
+</body>
+</html>
